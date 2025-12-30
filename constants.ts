@@ -99,4 +99,15 @@ export const MOCK_PROPERTIES: Property[] = [
     sqft: 2850,
     type: 'Apartment',
     imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200',
-    description: 'Ultra-exclusive residential enclave in Y
+    description: 'Ultra-exclusive residential enclave in Yelahanka. Premium 4BHK apartments with world-class amenities and panoramic city views.',
+    features: ['Premium Location', 'World-class Amenities', 'City Views', 'Spacious Layout'],
+    coordinates: { lat: 13.2080, lng: 77.6010 },
+    developer: 'Brigade Group',
+    completionYear: '2028',
+    reraId: 'PRM/KA/RERA/1251/307/PR/2024/004521',
+    totalFloors: 26,
+    recommendation: 'HOLD',
+    personas: { techie: 88, family: 90, investor: 85 },
+    fairValue: { marketAverage: 9200, projectPremium: 15, fairPrice: 27500000 }
+  }
+];
