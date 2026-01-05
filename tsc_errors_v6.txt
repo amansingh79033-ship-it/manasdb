@@ -1,0 +1,4 @@
+components/Scene3D.tsx(69,9): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(71,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(104,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(135,11): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.

@@ -201,7 +201,7 @@ const App: React.FC = () => {
   };
 
   const handleExternalAuditRedirect = () => {
-    window.open("/background-check", "_blank");
+    window.open("https://propsynx.xyz", "_blank");
   };
 
   const selectedProperty = useMemo(() => 

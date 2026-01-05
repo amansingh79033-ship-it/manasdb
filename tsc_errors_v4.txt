@@ -1,0 +1,15 @@
+components/Scene3D.tsx(53,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(55,9): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(56,11): error TS2339: Property 'boxGeometry' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(57,11): error TS2339: Property 'meshStandardMaterial' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(64,9): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(66,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(84,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(97,5): error TS2339: Property 'group' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(108,11): error TS2339: Property 'fog' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(109,11): error TS2339: Property 'ambientLight' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(110,11): error TS2339: Property 'pointLight' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(119,11): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(120,13): error TS2339: Property 'planeGeometry' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(121,13): error TS2339: Property 'meshBasicMaterial' does not exist on type 'JSX.IntrinsicElements'.
+components/Scene3D.tsx(122,11): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.

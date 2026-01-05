@@ -106,7 +106,7 @@ export const MOCK_PROPERTIES: Property[] = [
     completionYear: '2028',
     reraId: 'PRM/KA/RERA/1251/307/PR/2024/004521',
     totalFloors: 26,
-    recommendation: 'HOLD',
+    recommendation: 'HOLD' as 'BUY' | 'AVOID' ,
     personas: { techie: 88, family: 90, investor: 85 },
     fairValue: { marketAverage: 9200, projectPremium: 15, fairPrice: 27500000 }
   }

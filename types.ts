@@ -41,9 +41,19 @@ export interface Property {
     fairPrice: number; // Total Fair Price
   };
   // Audit Recommendation
-  recommendation?: 'BUY' | 'AVOID';
+  recommendation?: 'BUY' | 'AVOID' | 'HOLD' | 'UNDER_REVIEW';
   riskReason?: string;
 }
+
+export interface Agent {
+  id: string;
+  name: string;
+  role: string;
+  gender: 'male' | 'female';
+  phone?: string;
+  email?: string;
+}
+
 
 export interface Message {
   id: string;

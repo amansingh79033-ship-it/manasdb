@@ -1,0 +1,31 @@
+components/Scene3D.tsx(54,13): error TS1005: ')' expected.
+components/Scene3D.tsx(57,12): error TS1005: ',' expected.
+components/Scene3D.tsx(59,16): error TS1005: ')' expected.
+components/Scene3D.tsx(59,28): error TS1005: ',' expected.
+components/Scene3D.tsx(59,45): error TS1005: ',' expected.
+components/Scene3D.tsx(59,57): error TS1005: ',' expected.
+components/Scene3D.tsx(59,103): error TS1005: ':' expected.
+components/Scene3D.tsx(62,23): error TS1005: ',' expected.
+components/Scene3D.tsx(62,72): error TS1005: ':' expected.
+components/Scene3D.tsx(62,75): error TS1109: Expression expected.
+components/Scene3D.tsx(66,13): error TS1005: ',' expected.
+components/Scene3D.tsx(66,27): error TS1005: ',' expected.
+components/Scene3D.tsx(67,13): error TS1005: ',' expected.
+components/Scene3D.tsx(68,13): error TS1005: ',' expected.
+components/Scene3D.tsx(68,28): error TS1005: ':' expected.
+components/Scene3D.tsx(69,13): error TS1005: ',' expected.
+components/Scene3D.tsx(69,30): error TS1005: ',' expected.
+components/Scene3D.tsx(70,13): error TS1005: ',' expected.
+components/Scene3D.tsx(70,36): error TS1005: ':' expected.
+components/Scene3D.tsx(71,10): error TS1109: Expression expected.
+components/Scene3D.tsx(73,9): error TS1005: ',' expected.
+components/Scene3D.tsx(75,7): error TS1109: Expression expected.
+components/Scene3D.tsx(75,8): error TS1128: Declaration or statement expected.
+components/Scene3D.tsx(75,9): error TS1128: Declaration or statement expected.
+components/Scene3D.tsx(77,5): error TS1128: Declaration or statement expected.
+components/Scene3D.tsx(79,3): error TS1109: Expression expected.
+components/Scene3D.tsx(80,1): error TS1128: Declaration or statement expected.
+components/Scene3D.tsx(97,13): error TS1005: ')' expected.
+components/Scene3D.tsx(112,5): error TS1128: Declaration or statement expected.
+components/Scene3D.tsx(114,3): error TS1109: Expression expected.
+components/Scene3D.tsx(115,1): error TS1128: Declaration or statement expected.
