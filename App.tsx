@@ -141,46 +141,93 @@ const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Smart search function - matches user input against partner properties
+  const smartSearchProperties = (query: string): Property[] => {
+    const q = query.toLowerCase().trim();
+    const words = q.split(/\s+/);
+    
+    // Keywords mapping
+    const priceKeywords = { 'budget': [0, 12000000], 'affordable': [0, 12000000], 'mid': [10000000, 18000000], 'premium': [15000000, 30000000], 'luxury': [20000000, 100000000] };
+    const bhkKeywords = { '1bhk': 1, '1 bhk': 1, '2bhk': 2, '2 bhk': 2, '3bhk': 3, '3 bhk': 3, '4bhk': 4, '4 bhk': 4 };
+    const locationKeywords = ['hebbal', 'whitefield', 'sarjapur', 'yelahanka', 'thanisandra', 'panathur', 'north', 'east', 'south', 'electronic city', 'chandapura'];
+    const developerKeywords = ['embassy', 'godrej', 'prestige', 'brigade', 'sobha', 'bhartiya'];
+    
+    // Score each property
+    const scored = MOCK_PROPERTIES.map(property => {
+      let score = 0;
+      const pTitle = property.title.toLowerCase();
+      const pAddress = property.address.toLowerCase();
+      const pDeveloper = property.developer?.toLowerCase() || '';
+      const pDesc = property.description?.toLowerCase() || '';
+      
+      // Direct title/developer match (highest priority)
+      words.forEach(word => {
+        if (pTitle.includes(word)) score += 50;
+        if (pDeveloper.includes(word)) score += 40;
+        if (pAddress.includes(word)) score += 30;
+        if (pDesc.includes(word)) score += 10;
+      });
+      
+      // Developer name match
+      developerKeywords.forEach(dev => {
+        if (q.includes(dev) && pDeveloper.includes(dev)) score += 60;
+      });
+      
+      // Location match
+      locationKeywords.forEach(loc => {
+        if (q.includes(loc) && (pAddress.includes(loc) || pTitle.includes(loc))) score += 45;
+      });
+      
+      // BHK match
+      Object.entries(bhkKeywords).forEach(([key, beds]) => {
+        if (q.includes(key) && property.beds === beds) score += 35;
+      });
+      
+      // Price range match
+      Object.entries(priceKeywords).forEach(([key, [min, max]]) => {
+        if (q.includes(key) && property.price >= min && property.price <= max) score += 25;
+      });
+      
+      // Feature match
+      property.features?.forEach(feature => {
+        if (q.includes(feature.toLowerCase())) score += 15;
+      });
+      
+      // Boost for 'new', 'latest', 'launch'
+      if ((q.includes('new') || q.includes('latest') || q.includes('launch')) && pDesc.includes('new')) score += 20;
+      
+      // Investment/investor keywords
+      if ((q.includes('invest') || q.includes('roi') || q.includes('return')) && property.recommendation === 'BUY') score += 25;
+      
+      // Family keywords
+      if ((q.includes('family') || q.includes('kids') || q.includes('school')) && (property.personas?.family || 0) > 90) score += 20;
+      
+      return { property, score };
+    });
+    
+    // Sort by score and return top 3
+    return scored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map(s => s.property);
+  };
+
   const handleDeepAiSearch = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!aiSearchInput.trim()) return;
     
-    if (!hasApiKey) {
-        handleOpenKeySelector();
-        return;
-    }
-
     setIsAiSearching(true);
     setView(AppView.LISTINGS);
-    setAiSearchResults([]);
     scrollToTop();
 
-    try {
-        const { properties: results } = await searchTopProperties(aiSearchInput);
-        if (results && results.length > 0) {
-            const mapped: Property[] = results.map((r: any) => ({
-                ...r,
-                price: Number(r.price) || 10000000,
-                beds: Number(r.beds) || 3,
-                baths: Number(r.baths) || 3,
-                sqft: Number(r.sqft) || 1500,
-                type: (['Apartment', 'Villa', 'Condo', 'House'].includes(r.type) ? r.type : 'Apartment') as any,
-                imageUrl: r.imageUrl || `https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200&sig=${Math.random()}`,
-                gallery: [r.imageUrl].filter(Boolean),
-                features: r.features || ['Premium Living', 'Verified Property', 'Smart Design'],
-                coordinates: { lat: 13.0, lng: 77.0 },
-                personas: { techie: 90, student: 85, investor: 95, senior: 80, family: 92 }
-            }));
-            setAiSearchResults(mapped);
-        } else {
-            alert("No properties found for that search. Try searching for developers like Embassy, Godrej or Prestige.");
-            setView(AppView.HOME);
-        }
-    } catch (err) {
-        handleOpenKeySelector();
-    } finally {
-        setIsAiSearching(false);
-    }
+    // Smart local search - always returns 3 partner properties
+    const localResults = smartSearchProperties(aiSearchInput);
+    
+    // Small delay for UX
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    setAiSearchResults(localResults);
+    setIsAiSearching(false);
   };
 
   const handleEOIClick = (propertyName: string) => {
