@@ -3,6 +3,29 @@ import { Property } from './types';
 
 export const TAGLINE = "Direct Access to Bengaluru's Top Properties";
 
+export const INITIAL_CHAT_MESSAGE = "Hello! I'm your Propertyfie AI assistant. I can help you find the perfect property in Bengaluru. Ask me about locations, prices, developers, or any property-related questions!";
+
+export const AGENTS_LIST = [
+  {
+    id: 'agent-1',
+    name: 'Aman Kumar Singh',
+    role: 'Senior Property Consultant',
+    phone: '+919876543210',
+    whatsapp: '+919876543210',
+    email: 'aman@propertyfie.com',
+    gender: 'male'
+  },
+  {
+    id: 'agent-2',
+    name: 'Priya Sharma',
+    role: 'Investment Specialist',
+    phone: '+919876543211',
+    whatsapp: '+919876543211',
+    email: 'priya@propertyfie.com',
+    gender: 'female'
+  }
+];
+
 export const TOP_LOCATIONS = [
   {
     name: 'Hebbal',
